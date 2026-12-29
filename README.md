@@ -2,10 +2,12 @@
 
 This repository contains the computational pipeline and analysis scripts for evaluating the ecological behaviour, extinction events, and pairwise community dynamics of 52 gut microbiome models from the AGORA2 database under strictly defined dietary conditions.
 
+> **Note:** this is the first version of the pipeline. The current version, with several corrections, is [Ecological-Behaviour-Modified-Pipeline](https://github.com/avinash-chauhan-oss/Ecological-Behaviour-Modified-Pipeline). The plots and results here come from the first version and have not been updated.
+
 ## Overview
 The goal of this project is to extract **Minimal Reactomes** (MRMs) from wild-type (WT) genomic models and evaluate the "Cost of Streamlining". Specifically, it models how genome reduction impacts ecological stability and inter-species coexistence across various Virtual Metabolic Human (VMH) diets.
 
-**Note:** The scripts in this repository represent the **unmodified, true biological pipeline** (without algorithmic rescue mechanisms). If an organism's strict metabolic requirements are not met by the simulated diet, it accurately undergoes ecological extinction, ensuring raw and realistic evolutionary analysis.
+**Note:** This version does not add any nutrients to rescue an organism. If a model cannot grow on the simulated diet, it is recorded as not viable.
 
 ## Repository Structure
 
@@ -27,9 +29,11 @@ Ecological-Behaviour-of-Minimal-Reactomes/
 ```
 
 ## Core Methodology
-1. **Diet Application (`applyDiet.m`):** Imposes strict bounds based on specific human diets. No artificial mathematical buffering is applied, maintaining rigorous biological constraints.
+1. **Diet Application (`applyDiet.m`):** Imposes strict bounds based on specific human diets. No extra nutrients are added.
 2. **Genome Reduction (`Minimal_Reactomes.m`):** Evaluates wild-type viability. If viable, it utilises Mixed-Integer Linear Programming (MILP) to extract the absolute minimal functional genome (Minimal Reactome). Extinctions are properly captured as `NaN`.
-3. **Community Assembly (`Pairwise_Community.m`):** Tests 1,326 combinatorial pairs. It utilises a 10:1 ratio coupling constraint to counteract the standard Linear Programming "Winner-Takes-All" artifact, successfully modelling spatial/resource-sharing coexistence typical of the human gut microbiome.
+3. **Community Assembly (`Pairwise_Community.m`):** Tests 1,326 combinatorial pairs. It uses a 10:1 ratio constraint so that one organism cannot take all the resources in the linear program. The current version no longer uses this constraint.
+
+To run the scripts, first change `base_dir` at the top of each one to the folder that holds your AGORA2 models.
 
 ## Author
 **Avinash Chauhan**
